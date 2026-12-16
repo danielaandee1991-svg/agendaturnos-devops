@@ -35,6 +35,13 @@ class PruebasContenido(unittest.TestCase):
     def test_verificacion_contiene_estado(self):
         self.assertIn("Servicio operativo", leer("verificacion.html"))
 
+    def test_no_usa_recursos_externos(self):
+        for archivo in ("index.html", "verificacion.html"):
+            recolector = RecolectorEnlaces()
+            recolector.feed(leer(archivo))
+            for referencia in recolector.referencias:
+                self.assertFalse(referencia.startswith(("http://", "https://", "//")), f"{archivo} -> {referencia}")
+
     def test_enlaces_internos_apuntan_a_archivos_existentes(self):
         for archivo in ("index.html", "verificacion.html"):
             recolector = RecolectorEnlaces()
