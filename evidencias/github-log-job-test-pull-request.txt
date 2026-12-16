@@ -1,1 +1,215 @@
-﻿
+﻿ï»¿2026-12-16T17:24:06.8582939Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {2ce7f7f6-c253-418a-80b7-5cf964083d04}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+Complete job name: test
+##[group]Run actions/checkout@v4
+with:
+  repository: danielaandee1991-svg/agendaturnos-devops
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: danielaandee1991-svg/agendaturnos-devops
+##[group]Getting Git version info
+Working directory is '/home/runner/work/agendaturnos-devops/agendaturnos-devops'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/0b7ba92b-3910-4225-b7c4-118b8466f5b8' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/agendaturnos-devops/agendaturnos-devops
+Deleting the contents of '/home/runner/work/agendaturnos-devops/agendaturnos-devops'
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/agendaturnos-devops/agendaturnos-devops
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/agendaturnos-devops/agendaturnos-devops/.git/
+[command]/usr/bin/git remote add origin https://github.com/danielaandee1991-svg/agendaturnos-devops
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5e32ad372118eee19cee068ca5a54ddee7ec4a6a:refs/remotes/pull/1/merge
+From https://github.com/danielaandee1991-svg/agendaturnos-devops
+ * [new ref]         5e32ad372118eee19cee068ca5a54ddee7ec4a6a -> pull/1/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/1/merge
+Note: switching to 'refs/remotes/pull/1/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 5e32ad3 Merge 68048eed313b2ea9a38149d31eb9f41149838761 into c078166ed450dc2312311778c82c4bbc5d41fa78
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+5e32ad372118eee19cee068ca5a54ddee7ec4a6a
+##[group]Run actions/download-artifact@v4
+with:
+  name: imagen-agendaturnos
+  merge-multiple: false
+  repository: danielaandee1991-svg/agendaturnos-devops
+  run-id: 49858539310
+##[endgroup]
+Downloading single artifact
+(node:2129) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Preparing to download the following artifacts:
+- imagen-agendaturnos (ID: 17028347692, Size: 28741843, Expected Digest: sha256:b876d3910247abef64cec64de8d40d9cc030b7114473767ef82e5075ccf367fb)
+Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/7bc4f50a-90da-8290-a26f-c65628d765a8/workflow-job-run-4b2cff4d-8e50-5e2d-aedb-a00d0ba3c42d/artifacts/04e827e9db1b79a35a58783c55764e8cb0c7b2cc5f50f7f2208fc856fd6f7358.zip
+Starting download of artifact to: /home/runner/work/agendaturnos-devops/agendaturnos-devops
+(node:2129) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+SHA256 digest of downloaded artifact is b876d3910247abef64cec64de8d40d9cc030b7114473767ef82e5075ccf367fb
+Artifact download completed successfully.
+Total of 1 artifact(s) downloaded
+Download artifact has finished successfully
+##[group]Run docker load -i agendaturnos-web.tar
+[36;1mdocker load -i agendaturnos-web.tar[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Loaded image: agendaturnos-web:ci
+##[group]Run python3 -m unittest discover -s tests -v
+[36;1mpython3 -m unittest discover -s tests -v[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+test_archivos_requeridos_existen (test_contenido.PruebasContenido.test_archivos_requeridos_existen) ... ok
+test_enlaces_internos_apuntan_a_archivos_existentes (test_contenido.PruebasContenido.test_enlaces_internos_apuntan_a_archivos_existentes) ... ok
+test_index_contiene_secciones_minimas (test_contenido.PruebasContenido.test_index_contiene_secciones_minimas) ... ok
+test_no_usa_recursos_externos (test_contenido.PruebasContenido.test_no_usa_recursos_externos) ... ok
+test_verificacion_contiene_estado (test_contenido.PruebasContenido.test_verificacion_contiene_estado) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+##[group]Run docker run -d --name agendaturnos-test -p 8080:80 agendaturnos-web:ci
+[36;1mdocker run -d --name agendaturnos-test -p 8080:80 agendaturnos-web:ci[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+54abcf0d5868201e75976ffc435817cdd073168ffc88d22c48456019efc21288
+##[group]Run for i in $(seq 1 30); do
+[36;1mfor i in $(seq 1 30); do[0m
+[36;1m  if curl -fsS http://localhost:8080/verificacion.html > /dev/null; then[0m
+[36;1m    echo "Servicio disponible tras $i intento(s)"[0m
+[36;1m    exit 0[0m
+[36;1m  fi[0m
+[36;1m  sleep 2[0m
+[36;1mdone[0m
+[36;1mecho "El servicio no respondiÃ³ dentro del tiempo esperado"[0m
+[36;1mexit 1[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Servicio disponible tras 1 intento(s)
+##[group]Run curl -fsS http://localhost:8080/ | grep -q "Especialidades"
+[36;1mcurl -fsS http://localhost:8080/ | grep -q "Especialidades"[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run curl -fsS http://localhost:8080/verificacion.html | grep -q "Servicio operativo"
+[36;1mcurl -fsS http://localhost:8080/verificacion.html | grep -q "Servicio operativo"[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ruta-inexistente)
+[36;1mcode=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ruta-inexistente)[0m
+[36;1mecho "CÃ³digo recibido: $code"[0m
+[36;1m[ "$code" = "404" ][0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+CÃ³digo recibido: 404
+##[group]Run docker rm -f agendaturnos-test || true
+[36;1mdocker rm -f agendaturnos-test || true[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+agendaturnos-test
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/e645e730-dca6-410d-ab47-1021c79d4532' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/agendaturnos-devops/agendaturnos-devops
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
