@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Solicitud de horas médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">AgendaTurnos</div>
+    <nav>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#solicitud">Solicitar hora</a>
+      <a href="verificacion.html">Estado del servicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bienvenida">
+      <h1>Portal de información y solicitud de horas médicas</h1>
+      <p>Consulte las especialidades y los horarios de nuestros centros de atención ambulatoria.</p>
+      <p class="aviso">Versión de demostración: los horarios y datos mostrados son simulados.</p>
+    </section>
+
+    <section id="especialidades">
+      <h2>Especialidades</h2>
+      <ul class="tarjetas">
+        <li><h3>Medicina general</h3><p>Control de salud y orientación inicial.</p></li>
+        <li><h3>Pediatría</h3><p>Atención de niños y adolescentes.</p></li>
+        <li><h3>Cardiología</h3><p>Evaluación del sistema cardiovascular.</p></li>
+        <li><h3>Dermatología</h3><p>Control de la piel y de lesiones cutáneas.</p></li>
+        <li><h3>Traumatología</h3><p>Atención de huesos, articulaciones y músculos.</p></li>
+        <li><h3>Ginecología</h3><p>Controles de salud de la mujer.</p></li>
+      </ul>
+    </section>
+
+    <section id="horarios">
+      <h2>Horarios disponibles (simulados)</h2>
+      <table>
+        <thead>
+          <tr><th>Especialidad</th><th>Día</th><th>Hora</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Medicina general</td><td>Lunes</td><td>09:00</td><td>Disponible</td></tr>
+          <tr><td>Medicina general</td><td>Lunes</td><td>10:30</td><td>Ocupado</td></tr>
+          <tr><td>Pediatría</td><td>Martes</td><td>11:00</td><td>Disponible</td></tr>
+          <tr><td>Cardiología</td><td>Miércoles</td><td>15:00</td><td>Disponible</td></tr>
+          <tr><td>Dermatología</td><td>Jueves</td><td>08:30</td><td>Ocupado</td></tr>
+          <tr><td>Traumatología</td><td>Viernes</td><td>12:00</td><td>Disponible</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="solicitud">
+      <h2>Solicitar hora (formulario de demostración)</h2>
+      <form id="formulario-solicitud" novalidate>
+        <label>Especialidad
+          <select id="especialidad" name="especialidad">
+            <option value="">Seleccione...</option>
+            <option>Medicina general</option>
+            <option>Pediatría</option>
+            <option>Cardiología</option>
+            <option>Dermatología</option>
+            <option>Traumatología</option>
+            <option>Ginecología</option>
+          </select>
+        </label>
+        <label>Día preferido
+          <input type="date" id="dia" name="dia">
+        </label>
+        <label>Hora preferida
+          <select id="hora" name="hora">
+            <option value="">Seleccione...</option>
+            <option>08:00</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+          </select>
+        </label>
+        <button type="submit">Enviar solicitud</button>
+        <p id="mensaje-solicitud" role="status"></p>
+      </form>
+      <p class="nota">Este formulario valida los campos en el navegador, pero no envía datos a ningún servidor ni reserva horas reales.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Datos simulados. No se almacena información personal.</p>
+    <p><a href="verificacion.html">Verificación del servicio</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('formulario-solicitud').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var esp = document.getElementById('especialidad').value;
+      var dia = document.getElementById('dia').value;
+      var hora = document.getElementById('hora').value;
+      var msg = document.getElementById('mensaje-solicitud');
+      if (!esp || !dia || !hora) {
+        msg.textContent = 'Complete especialidad, día y hora.';
+        msg.className = 'error';
+        return;
+      }
+      msg.textContent = 'Solicitud validada (simulada): ' + esp + ', ' + dia + ' a las ' + hora + '. No se envió a ningún servidor.';
+      msg.className = 'ok';
+    });
+  </script>
+</body>
+</html>

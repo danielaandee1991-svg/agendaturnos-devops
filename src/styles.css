@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2d3a;
+  background: #f5f8fa;
+  line-height: 1.5;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  background: #0b5c6b;
+  color: #ffffff;
+}
+
+.marca {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.encabezado nav a {
+  color: #ffffff;
+  margin-left: 16px;
+  text-decoration: none;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+section {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.aviso {
+  color: #8a5a00;
+  font-weight: bold;
+}
+
+.tarjetas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.tarjetas li {
+  border: 1px solid #d6e2e8;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.tarjetas h3 {
+  margin: 0 0 4px 0;
+  color: #0b5c6b;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e3ebef;
+}
+
+form label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+form select,
+form input {
+  display: block;
+  margin-top: 4px;
+  padding: 6px;
+  min-width: 220px;
+}
+
+button {
+  background: #0b5c6b;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ok {
+  color: #1b7a33;
+  font-weight: bold;
+}
+
+.error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+.estado {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nota {
+  font-size: 0.9rem;
+  color: #5b6b78;
+}
+
+footer {
+  text-align: center;
+  color: #5b6b78;
+  font-size: 0.9rem;
+  padding: 16px;
+}

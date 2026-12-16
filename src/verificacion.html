@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación del servicio | AgendaTurnos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">AgendaTurnos</div>
+    <nav>
+      <a href="index.html">Volver al portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Verificación del servicio</h1>
+      <p id="estado" class="estado">Comprobando...</p>
+      <table>
+        <tbody>
+          <tr><th>Servicio</th><td>AgendaTurnos (aplicación web estática)</td></tr>
+          <tr><th>Servidor</th><td>Nginx dentro de un contenedor Docker</td></tr>
+          <tr><th>Puerto local</th><td>8080</td></tr>
+          <tr><th>Ruta de verificación</th><td>/verificacion.html</td></tr>
+          <tr><th>Versión de la aplicación</th><td>1.0.0</td></tr>
+          <tr><th>Consulta realizada</th><td id="hora-consulta"></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Comprobaciones desde el navegador</h2>
+      <ul>
+        <li>Página principal (index.html): <strong id="res-index">pendiente</strong></li>
+        <li>Ruta inexistente (control de 404): <strong id="res-404">pendiente</strong></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('hora-consulta').textContent = new Date().toLocaleString('es-CL');
+
+    fetch('index.html', { cache: 'no-store' })
+      .then(function (r) {
+        document.getElementById('res-index').textContent = 'HTTP ' + r.status + (r.ok ? ' (correcto)' : ' (error)');
+        var estado = document.getElementById('estado');
+        if (r.ok) {
+          estado.textContent = 'Servicio operativo';
+          estado.className = 'estado ok';
+        } else {
+          estado.textContent = 'Servicio con errores';
+          estado.className = 'estado error';
+        }
+      })
+      .catch(function () {
+        document.getElementById('res-index').textContent = 'sin respuesta';
+        document.getElementById('estado').textContent = 'Servicio no disponible';
+        document.getElementById('estado').className = 'estado error';
+      });
+
+    fetch('ruta-inexistente-control', { cache: 'no-store' })
+      .then(function (r) {
+        document.getElementById('res-404').textContent = 'HTTP ' + r.status + (r.status === 404 ? ' (esperado)' : '');
+      })
+      .catch(function () {
+        document.getElementById('res-404').textContent = 'sin respuesta';
+      });
+  </script>
+</body>
+</html>

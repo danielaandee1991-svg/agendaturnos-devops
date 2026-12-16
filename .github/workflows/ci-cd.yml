@@ -1,0 +1,166 @@
+# Pipeline CI/CD de AgendaTurnos (GitHub Actions).
+#
+# Disparadores:
+#   - push a main: ejecuta build, test y deploy simulado.
+#   - pull_request hacia main: ejecuta build y test; el deploy NO se ejecuta (condición del job deploy).
+#
+# Jobs y dependencias:
+#   build  -> construye la imagen Docker y la publica como artefacto.
+#   test   -> (needs: build) carga la imagen, ejecuta pruebas de contenido y prueba el servicio en vivo.
+#   deploy -> (needs: test y solo en main) levanta el servicio con Docker Compose en el runner
+#             (entorno de desarrollo simulado), comprueba su estado y finaliza los contenedores.
+#
+# Regla general: si un job falla, los jobs que dependen de él no se ejecutan.
+
+name: CI/CD AgendaTurnos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Permisos mínimos: el pipeline solo necesita leer el repositorio.
+permissions:
+  contents: read
+
+# Si llega una nueva ejecución para la misma rama o PR, cancela la anterior en curso.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      # Descarga el código del commit que disparó la ejecución.
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      # Construye la imagen a partir del Dockerfile de la raíz. Si el build falla, el job termina en error.
+      - name: Construir la imagen Docker
+        run: docker build -t agendaturnos-web:ci .
+
+      # Guarda la imagen en un archivo .tar para que el job test use exactamente la misma imagen.
+      - name: Exportar la imagen
+        run: docker save agendaturnos-web:ci -o agendaturnos-web.tar
+
+      - name: Subir la imagen como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagen-agendaturnos
+          path: agendaturnos-web.tar
+          retention-days: 1
+
+  test:
+    name: test
+    # Solo se ejecuta si build terminó correctamente.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código (para las pruebas de contenido)
+        uses: actions/checkout@v4
+
+      - name: Descargar la imagen del job build
+        uses: actions/download-artifact@v4
+        with:
+          name: imagen-agendaturnos
+
+      - name: Cargar la imagen en Docker
+        run: docker load -i agendaturnos-web.tar
+
+      # Pruebas de contenido sobre src/: archivos, secciones y enlaces internos.
+      - name: Pruebas de contenido (unittest)
+        run: python3 -m unittest discover -s tests -v
+
+      # Levanta el contenedor de prueba con la misma imagen construida en build.
+      - name: Levantar contenedor de prueba en el puerto 8080
+        run: docker run -d --name agendaturnos-test -p 8080:80 agendaturnos-web:ci
+
+      # Espera hasta 60 s a que verificacion.html responda. Si no responde, el step falla.
+      - name: Esperar a que el servicio responda
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/verificacion.html > /dev/null; then
+              echo "Servicio disponible tras $i intento(s)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "El servicio no respondió dentro del tiempo esperado"
+          exit 1
+
+      # Comprueba que la página principal se sirve con su contenido.
+      - name: Comprobar página principal
+        run: curl -fsS http://localhost:8080/ | grep -q "Especialidades"
+
+      # Comprueba la ruta de verificación y su texto de estado.
+      - name: Comprobar verificacion.html
+        run: curl -fsS http://localhost:8080/verificacion.html | grep -q "Servicio operativo"
+
+      # Una ruta inexistente debe responder 404; cualquier otro código hace fallar el step.
+      - name: Comprobar que una ruta inexistente responde 404
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ruta-inexistente)
+          echo "Código recibido: $code"
+          [ "$code" = "404" ]
+
+      # Solo si algún step anterior falló: muestra los logs del contenedor para diagnosticar.
+      - name: Mostrar logs del contenedor si algo falla
+        if: failure()
+        run: docker logs agendaturnos-test
+
+      # Siempre se elimina el contenedor de prueba, aunque el job haya fallado.
+      - name: Eliminar contenedor de prueba
+        if: always()
+        run: docker rm -f agendaturnos-test || true
+
+  deploy:
+    name: deploy (simulado)
+    # Depende de test: si las pruebas fallan, no hay despliegue.
+    needs: test
+    # Solo se ejecuta con un push a main (no en pull requests).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Procedimiento de despliegue simulado
+        run: |
+          echo "=== DESPLIEGUE SIMULADO EN ENTORNO DE DESARROLLO ==="
+          echo "1) Levantar el servicio con Docker Compose"
+          echo "2) Comprobar el estado de los contenedores"
+          echo "3) Consultar verificacion.html"
+          echo "4) Finalizar los contenedores"
+          echo "No se publica la aplicación en infraestructura externa."
+
+      # Construye y levanta el servicio en segundo plano con el archivo docker-compose.yml.
+      - name: Levantar el servicio con Docker Compose
+        run: docker compose up -d --build
+
+      - name: Comprobar estado de los contenedores
+        run: docker compose ps
+
+      # Reintenta hasta 60 s porque el contenedor puede tardar unos segundos en iniciar.
+      - name: Consultar verificacion.html
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/verificacion.html | grep -q "Servicio operativo"; then
+              echo "verificacion.html responde correctamente (intento $i)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "verificacion.html no respondió correctamente"
+          exit 1
+
+      - name: Registrar logs del servicio
+        if: always()
+        run: docker compose logs --no-color
+
+      # Finaliza los contenedores aunque los pasos anteriores hayan fallado.
+      - name: Finalizar contenedores
+        if: always()
+        run: docker compose down

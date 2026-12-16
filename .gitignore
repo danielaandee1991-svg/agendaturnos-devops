@@ -1,0 +1,12 @@
+# Secretos y configuración local (nunca se versionan)
+.env
+*.env.local
+
+# Artefactos de Python y editor
+__pycache__/
+*.pyc
+.vscode/
+
+# Artefactos de build y comprimidos
+*.tar
+*.zip

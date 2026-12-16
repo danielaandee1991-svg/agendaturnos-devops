@@ -1,0 +1,10 @@
+# Entorno local de AgendaTurnos. Levantar: docker compose up -d --build
+services:
+  web:
+    build: .
+    image: agendaturnos-web:local
+    container_name: agendaturnos-web
+    ports:
+      # Puerto 8080 del equipo -> puerto 80 del contenedor Nginx.
+      - "8080:80"
+    restart: unless-stopped
