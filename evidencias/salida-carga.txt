@@ -1,0 +1,81 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261216143543
+Nombre de usuario: DANY\danie
+Usuario RunAs: DANY\danie
+Nombre de la configuración: 
+Máquina: DANY (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoExit -ExecutionPolicy Bypass -File C:\Users\danie\Desktop\agendaturnos-devops\evidencias\fase-docker.ps1 -Fase carga -Titulo AT_A4_carga -Marca fin-carga
+Id. de proceso: 31544
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Fase: carga | inicio 14:35:43
+
+PS> solicitudes controladas: 20 x / y 20 x /verificacion.html
+Respuestas 200 a /: 20 de 20
+Respuestas 200 a /verificacion.html: 20 de 20
+Fin de la carga: 14:35:43
+
+PS> docker stats --no-stream   # medicion 2: tras 40 solicitudes
+CONTAINER ID   NAME               CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O         PIDS
+2904630b6a31   agendaturnos-web   0.00%     18.71MiB / 15.5GiB   0.12%     31.5kB / 189kB   16.4kB / 12.3kB   21
+Hora: 14:35:44
+
+Periodo sin solicitudes de usuario: 120 s ...
+PS> docker stats --no-stream   # medicion 3: tras 120 s sin solicitudes
+CONTAINER ID   NAME               CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O         PIDS
+2904630b6a31   agendaturnos-web   0.00%     18.87MiB / 15.5GiB   0.12%     31.8kB / 190kB   16.4kB / 12.3kB   21
+Hora: 14:37:45
+
+PS> docker logs --tail 45 agendaturnos-web
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET / HTTP/1.1" 200 4577 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+172.18.0.1 - - [16/Dec/2026:17:35:43 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "curl/8.22.0" "-"
+127.0.0.1 - - [16/Dec/2026:17:35:51 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:01 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:11 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:22 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:32 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:42 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:36:52 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:37:02 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:37:12 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:37:22 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:37:32 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+127.0.0.1 - - [16/Dec/2026:17:37:42 +0000] "GET /verificacion.html HTTP/1.1" 200 2543 "-" "Wget" "-"
+
+Fin de la fase: 14:37:45
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261216143745
+**********************

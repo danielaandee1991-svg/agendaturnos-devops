@@ -1,0 +1,36 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261216143810
+Nombre de usuario: DANY\danie
+Usuario RunAs: DANY\danie
+Nombre de la configuración: 
+Máquina: DANY (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoExit -ExecutionPolicy Bypass -File C:\Users\danie\Desktop\agendaturnos-devops\evidencias\fase-docker.ps1 -Fase cierre -Titulo AT_A2_cierre -Marca fin-cierre
+Id. de proceso: 15216
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Fase: cierre | inicio 14:38:10
+
+PS> docker compose down
+[+] down 2/2
+ ✔ Container agendaturnos-web          Removed                                                                                          0.3s
+ ✔ Network agendaturnos-devops_default Removed                                                                                          0.2s
+
+PS> docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+PS> docker ps -a --filter name=agendaturnos
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+Fin de la fase: 14:38:10
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261216143810
+**********************

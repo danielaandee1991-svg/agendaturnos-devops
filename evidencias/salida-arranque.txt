@@ -1,0 +1,74 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261216143444
+Nombre de usuario: DANY\danie
+Usuario RunAs: DANY\danie
+Nombre de la configuración: 
+Máquina: DANY (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoExit -ExecutionPolicy Bypass -File C:\Users\danie\Desktop\agendaturnos-devops\evidencias\fase-docker.ps1 -Fase arranque -Titulo AT_A2_arranque -Marca fin-arranque
+Id. de proceso: 26704
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Fase: arranque | inicio 14:34:44
+
+PS> docker compose down
+[+] down 2/2
+ ✔ Container agendaturnos-web          Removed                                                                                          0.4s
+ ✔ Network agendaturnos-devops_default Removed                                                                                          0.2s
+
+PS> docker compose up -d --build
+[+] Building 1.3s (9/9) FINISHED
+ => [internal] load local bake definitions                                                                                             0.0s
+ => => reading from stdin 556B                                                                                                         0.0s
+ => [internal] load build definition from Dockerfile                                                                                   0.0s
+ => => transferring dockerfile: 489B                                                                                                   0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine                                                                        0.8s
+ => [internal] load .dockerignore                                                                                                      0.0s
+ => => transferring context: 2B                                                                                                        0.0s
+ => [internal] load build context                                                                                                      0.0s
+ => => transferring context: 134B                                                                                                      0.0s
+ => [1/2] FROM docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8                  0.1s
+ => => resolve docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8                  0.0s
+ => CACHED [2/2] COPY src/ /usr/share/nginx/html/                                                                                      0.0s
+ => exporting to image                                                                                                                 0.1s
+ => => exporting layers                                                                                                                0.0s
+ => => exporting manifest sha256:49d42a4d3158aa8209bf2af8322e21923902bc37ad5d3ebcf1293606aef15da5                                      0.0s
+ => => exporting config sha256:29280a43e9334e7ffc522a11d19cfad03c7c0d23f9c4e1c52b32b7dada804251                                        0.0s
+ => => exporting attestation manifest sha256:8100639147183f0f3cacb52871400b2014a2f6911d154299cb02acdda8c501e2                          0.0s
+ => => exporting manifest list sha256:d646abc935fa87ce1f32b427f8c50486084c3f025db2e0e7c1cd055e9a818f11                                 0.0s
+ => => naming to docker.io/library/agendaturnos-web:local                                                                              0.0s
+ => => unpacking to docker.io/library/agendaturnos-web:local                                                                           0.0s
+ => resolving provenance for metadata file                                                                                             0.0s
+[+] up 3/3
+ ✔ Image agendaturnos-web:local        Built                                                                                            1.5s
+ ✔ Network agendaturnos-devops_default Created                                                                                          0.0s
+ ✔ Container agendaturnos-web          Started                                                                                          0.3s
+
+Estado healthy alcanzado: True (14:34:53)
+
+PS> docker compose ps
+NAME               IMAGE                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+agendaturnos-web   agendaturnos-web:local   "/docker-entrypoint.ÔÇª"   web       7 seconds ago   Up 6 seconds (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+PS> docker stats --no-stream   # medicion 1: servicio recien iniciado
+Hora de la medicion: 14:34:53
+CONTAINER ID   NAME               CPU %     MEM USAGE / LIMIT    MEM %     NET I/O        BLOCK I/O     PIDS
+2904630b6a31   agendaturnos-web   0.00%     17.39MiB / 15.5GiB   0.11%     1.7kB / 126B   0B / 8.19kB   21
+
+PS> curl -s -o NUL -w "%{http_code}" http://localhost:8080/verificacion.html
+HTTP 200
+PS> curl -s http://localhost:8080/verificacion.html  (linea con el estado)
+estado.textContent = 'Servicio operativo';
+
+Fin de la fase: 14:34:54
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261216143454
+**********************
